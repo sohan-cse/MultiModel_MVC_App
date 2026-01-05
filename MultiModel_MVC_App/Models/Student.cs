@@ -18,4 +18,6 @@ public partial class Student
     public int? CourseId { get; set; }
 
     public virtual Course? Course { get; set; }
+
+    public virtual ICollection<Fee> Fees { get; set; } = new List<Fee>();
 }

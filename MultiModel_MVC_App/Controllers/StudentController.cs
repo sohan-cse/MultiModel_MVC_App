@@ -35,5 +35,24 @@ namespace MultiModel_MVC_App.Controllers
             TempData["message"] = "Student Id cannot be null.......";
             return RedirectToAction("Index","Home");
         }
+
+        [HttpGet]
+        public IActionResult SearchFees(int? id)
+        {
+            if (id != null)
+            {
+                StudentWiseFee studentWiseFee = new StudentWiseFee();
+                studentWiseFee.studentDetails = _context.Students.FirstOrDefault(item => item.StudentId == id);
+                if(studentWiseFee.studentDetails != null)
+                {
+                    studentWiseFee.feesDetails = _context.Fees.Where(item => item.StudentId == id).ToList();
+                    return View(studentWiseFee);
+                }
+                TempData["message"] = "Invalid Student Id";
+                return RedirectToAction("Index", "Home");
+            }
+            TempData["message"] = "Student Id cannot be null.......";
+            return RedirectToAction("Index", "Home");
+        }
     }
 }
