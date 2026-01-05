@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@if(TempData["message"]!=null)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>Error!</strong>@TempData["message"].
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class=" container-fluid text-center fw-bold">
+    <h1 class="fw-bold">Search Student Course Wise</h1>
+    <form  asp-action="Search" asp-controller="Student" method="get">
+        <label class="form-label">Enter Course Id</label>
+        <input type="text" class="form-control" name="id" />
+        <div>
+            <input type="submit" class="btn btn-primary mt-3" value="Search" />
+        </div>
+    </form>
+
+</div>
